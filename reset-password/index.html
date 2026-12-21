@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reset your password · Nolera</title>
+<meta name="description" content="Set a new password for your Nolera account.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<style>
+  :root { --bg:#faf9f6; --paper:#ffffff; --ink:#2b2f33; --muted:#5f676e; --line:#e6e3dc; --accent:#3d6b5e; --accent-soft:#e9f1ed; --button:#3d6b5e; --button-ink:#ffffff; --danger-bg:#fdecec; --danger-ink:#6e2424; --danger-line:#e7b4b4; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#17191b; --paper:#1f2225; --ink:#e6e4df; --muted:#a8aeb3; --line:#33383c; --accent:#8fc2b0; --accent-soft:#24332e; --button:#8fc2b0; --button-ink:#14211c; --danger-bg:#3a2222; --danger-ink:#f3c7c7; --danger-line:#5d3333; } }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size:17px; line-height:1.65; padding-left:env(safe-area-inset-left); padding-right:env(safe-area-inset-right); }
+  a { color:var(--accent); text-underline-offset:2px; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid var(--accent); outline-offset:2px; border-radius:4px; }
+  .skip { position:absolute; left:-9999px; top:0; background:var(--paper); padding:8px 12px; }
+  .skip:focus { left:8px; z-index:10; }
+  header.site { border-bottom:1px solid var(--line); background:var(--paper); }
+  .bar { max-width:760px; margin:0 auto; padding:16px 20px; display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:space-between; }
+  .brand { font-weight:600; font-size:1.15rem; color:var(--ink); text-decoration:none; letter-spacing:0.01em; }
+  nav ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px 18px; }
+  nav a { text-decoration:none; }
+  nav a:hover { text-decoration:underline; }
+  nav a[aria-current="page"] { color:var(--ink); font-weight:600; text-decoration:underline; }
+  main { max-width:760px; margin:0 auto; padding:28px 20px 48px; }
+  h1 { font-size:1.7rem; line-height:1.2; margin:0 0 8px; letter-spacing:-0.01em; }
+  @media (min-width:600px) { h1 { font-size:2rem; } }
+  .meta { color:var(--muted); margin:0 0 16px; }
+  footer.site { border-top:1px solid var(--line); background:var(--paper); }
+  footer .bar { color:var(--muted); font-size:0.93rem; }
+  .card { background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:22px; margin:0; }
+  .message { margin:0 0 16px; padding:12px 14px; border-radius:10px; overflow-wrap:anywhere; }
+  .message[hidden] { display:none !important; }
+  .message.error { background:var(--danger-bg); color:var(--danger-ink); border:1px solid var(--danger-line); }
+  .message.notice { background:var(--accent-soft); color:var(--ink); border:1px solid var(--line); }
+  .message.success { background:var(--accent-soft); color:var(--ink); border:1px solid var(--line); }
+  .field { margin:0 0 14px; }
+  .field label { display:block; font-weight:600; }
+  .text-input { display:block; width:100%; min-height:48px; margin-top:6px; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); font:inherit; font-size:17px; line-height:1.3; touch-action:manipulation; }
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  .text-input[aria-invalid="true"] { border-color:var(--danger-line); background:var(--danger-bg); color:var(--ink); }
+  .hint { color:var(--muted); font-size:0.93rem; margin:6px 0 0; }
+  .show-password { display:flex; align-items:center; gap:10px; min-height:44px; margin:0 0 16px; font-size:0.95rem; cursor:pointer; touch-action:manipulation; }
+  .show-password input { width:1.15rem; height:1.15rem; margin:0; accent-color:var(--accent); }
+  button.primary { display:block; width:100%; min-height:48px; padding:12px 16px; border:0; border-radius:12px; background:var(--button); color:var(--button-ink); font:inherit; font-weight:600; font-size:1.05rem; line-height:1.2; cursor:pointer; touch-action:manipulation; }
+  button.primary:disabled { cursor:default; opacity:0.7; }
+  .help { margin:18px 0 0; color:var(--muted); font-size:0.95rem; overflow-wrap:anywhere; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="../">Nolera</a>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="../">Home</a></li>
+        <li><a href="../privacy/">Privacy Policy</a></li>
+        <li><a href="../terms/">Terms of Use</a></li>
+        <li><a href="mailto:support@getnolera.com">Support</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="card">
+    <h1>Reset your password</h1>
+    <p class="meta" id="lead" hidden>Choose a new password for your Nolera account.</p>
+    <p id="message" class="message" hidden></p>
+    <noscript>
+      <p class="message error">Turn on JavaScript to reset your password, or email <a href="mailto:support@getnolera.com">support@getnolera.com</a> for help.</p>
+    </noscript>
+    <form id="reset-form" novalidate hidden>
+      <div class="sr-only">
+        <label for="username">Email</label>
+        <input id="username" name="username" type="email" autocomplete="username" inputmode="email" autocapitalize="none" tabindex="-1">
+      </div>
+      <div class="field">
+        <label for="password">New password</label>
+        <input class="text-input" id="password" name="password" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="password-hint" aria-required="true">
+        <p class="hint" id="password-hint">At least 8 characters.</p>
+      </div>
+      <div class="field">
+        <label for="confirm">Confirm password</label>
+        <input class="text-input" id="confirm" name="confirm" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" aria-required="true">
+      </div>
+      <label class="show-password" for="show-password">
+        <input id="show-password" type="checkbox">
+        Show passwords
+      </label>
+      <button class="primary" id="set-password" type="submit">Set new password</button>
+    </form>
+    <p class="help">Need help? <a href="mailto:support@getnolera.com">support@getnolera.com</a></p>
+  </div>
+</main>
+<footer class="site">
+  <div class="bar">
+    <span>&copy; 2026 Nolera (operated by Patrick Walsh)</span>
+    <span><a href="../privacy/">Privacy Policy</a> &middot; <a href="../terms/">Terms of Use</a> &middot; <a href="mailto:support@getnolera.com">support@getnolera.com</a></span>
+  </div>
+</footer>
+<script>
+(function () {
+  "use strict";
+
+  var SDK_URL = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js";
+  var SUPABASE_URL = "https://trauhnvvghulywbjvczp.supabase.co";
+  var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRyYXVobnZ2Z2h1bHl3Ymp2Y3pwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQxNDQyNDMsImV4cCI6MjA5OTcyMDI0M30.mx6V7qdou7FRsLH2EWhu8YyRKfwIRSlXBOa9nKuX5tY";
+  var EXPIRED_MESSAGE = "This reset link has expired or was already used. Request a new one from the Nolera app.";
+  var SUCCESS_MESSAGE = "Your password has been updated. Open the Nolera app and sign in with your new password.";
+  var MISSING_MESSAGE = "This page must be opened from the reset email. Open the link in that email, or request a new one in the Nolera app.";
+  var RETRY_HINT = " Stay on this page and try again. Reloading will require a new reset email.";
+
+  // Read the link, then drop it from the address bar before any other request.
+  // The token is not verified until the visitor submits the form.
+  var originalSearch = window.location.search;
+  var originalHash = window.location.hash;
+  try {
+    window.history.replaceState(null, "", window.location.pathname);
+  } catch (e) {}
+
+  var query = new URLSearchParams(originalSearch);
+  var fragment = new URLSearchParams(originalHash.indexOf("#") === 0 ? originalHash.slice(1) : originalHash);
+  originalSearch = "";
+  originalHash = "";
+
+  var tokenHash = (query.get("token_hash") || "").trim();
+  var queryType = (query.get("type") || "").toLowerCase();
+  var accessToken = fragment.get("access_token") || "";
+  var refreshToken = fragment.get("refresh_token") || "";
+  var fragmentType = (fragment.get("type") || "").toLowerCase();
+  var errorDescription = fragment.get("error_description") || "";
+  var errorCode = fragment.get("error_code") || fragment.get("error") || "";
+  query = null;
+  fragment = null;
+
+  var mode = "";
+  var recoveryReady = false;
+  var finished = false;
+  var submitting = false;
+  var client = null;
+  var sdkPromise = null;
+
+  var lead = document.getElementById("lead");
+  var message = document.getElementById("message");
+  var form = document.getElementById("reset-form");
+  var passwordInput = document.getElementById("password");
+  var confirmInput = document.getElementById("confirm");
+  var showPassword = document.getElementById("show-password");
+  var submitButton = document.getElementById("set-password");
+
+  function showMessage(text, kind) {
+    message.hidden = false;
+    message.className = "message " + kind;
+    message.setAttribute("role", kind === "error" ? "alert" : "status");
+    message.textContent = text;
+    passwordInput.setAttribute("aria-describedby", "password-hint message");
+  }
+
+  function clearMessage() {
+    message.hidden = true;
+    message.textContent = "";
+    message.className = "message";
+    passwordInput.setAttribute("aria-describedby", "password-hint");
+  }
+
+  function showForm() {
+    lead.hidden = false;
+    form.hidden = false;
+    document.body.dataset.state = "form";
+  }
+
+  function hideForm() {
+    lead.hidden = true;
+    form.hidden = true;
+  }
+
+  function forgetLink() {
+    tokenHash = "";
+    accessToken = "";
+    refreshToken = "";
+  }
+
+  function failLink(text) {
+    finished = true;
+    forgetLink();
+    hideForm();
+    showMessage(text, "error");
+    document.body.dataset.state = "expired";
+  }
+
+  function friendlyDescription(raw, code) {
+    var text = String(raw || "").replace(/\s+/g, " ").trim();
+    var expired = code === "otp_expired" || /expir|invalid|already (been )?used/i.test(text);
+    if (expired) return EXPIRED_MESSAGE;
+    if (!text) return "This reset link could not be opened. Request a new one from the Nolera app.";
+    text = text.charAt(0).toUpperCase() + text.slice(1);
+    if (!/[.!?]$/.test(text)) text += ".";
+    return text;
+  }
+
+  function isRetryable(error) {
+    if (!error) return false;
+    if (window.supabase && typeof window.supabase.isAuthRetryableFetchError === "function" && window.supabase.isAuthRetryableFetchError(error)) return true;
+    var name = error.name || "";
+    var text = String(error.message || "");
+    if (name === "AuthRetryableFetchError") return true;
+    if (name === "TypeError" && /fetch|network|load/i.test(text)) return true;
+    return /failed to fetch|networkerror|load failed|network request failed|timeout|failed to load/i.test(text);
+  }
+
+  function isExpired(error) {
+    if (!error) return false;
+    var code = error.code || "";
+    if (code === "otp_expired" || code === "flow_state_expired" || code === "access_denied") return true;
+    if (error.status === 401 || error.status === 403) return true;
+    return /expir|invalid|already (been )?used/i.test(String(error.message || ""));
+  }
+
+  function isSessionMissing(error) {
+    if (!error) return false;
+    if (window.supabase && typeof window.supabase.isAuthSessionMissingError === "function" && window.supabase.isAuthSessionMissingError(error)) return true;
+    return error.name === "AuthSessionMissingError" || error.code === "session_not_found";
+  }
+
+  function errorText(error, fallback) {
+    var text = error && error.message ? String(error.message).trim() : "";
+    return text || fallback;
+  }
+
+  function retryText(detail) {
+    return recoveryReady ? detail + RETRY_HINT : detail;
+  }
+
+  function loadSdk() {
+    if (window.supabase && typeof window.supabase.createClient === "function") return Promise.resolve(true);
+    if (sdkPromise) return sdkPromise;
+    sdkPromise = new Promise(function (resolve) {
+      var script = document.createElement("script");
+      script.src = SDK_URL;
+      script.async = true;
+      script.onload = function () {
+        resolve(!!(window.supabase && typeof window.supabase.createClient === "function"));
+      };
+      script.onerror = function () {
+        sdkPromise = null;
+        resolve(false);
+      };
+      document.head.appendChild(script);
+    });
+    return sdkPromise;
+  }
+
+  function getClient() {
+    if (client) return Promise.resolve(client);
+    return loadSdk().then(function (ok) {
+      if (!ok) return null;
+      if (!client) {
+        client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+          auth: {
+            persistSession: false,
+            autoRefreshToken: false,
+            detectSessionInUrl: false
+          }
+        });
+      }
+      return client;
+    });
+  }
+
+  function sessionExists(supabase) {
+    return supabase.auth.getSession().then(function (result) {
+      return !!(result && result.data && result.data.session);
+    }).catch(function () {
+      return false;
+    });
+  }
+
+  function readEstablished(supabase, result) {
+    result = result || {};
+    if (!result.error && result.data && result.data.session) return Promise.resolve({ ok: true });
+    return sessionExists(supabase).then(function (exists) {
+      if (exists) return { ok: true };
+      if (!result.error) return { ok: false, consumed: true };
+      return { ok: false, error: result.error };
+    });
+  }
+
+  function establishSession(supabase) {
+    if (mode === "otp") {
+      return supabase.auth.verifyOtp({ token_hash: tokenHash, type: "recovery" }).then(function (result) {
+        return readEstablished(supabase, result);
+      });
+    }
+    return supabase.auth.setSession({
+      access_token: accessToken,
+      refresh_token: refreshToken
+    }).then(function (result) {
+      return readEstablished(supabase, result);
+    });
+  }
+
+  function handleLinkError(error) {
+    if (isRetryable(error)) {
+      showMessage("We couldn't reach Nolera. Check your connection and try again.", "error");
+      return;
+    }
+    if (isExpired(error)) {
+      failLink(EXPIRED_MESSAGE);
+      return;
+    }
+    showMessage(errorText(error, "We couldn't verify this reset link. Try again."), "error");
+  }
+
+  function updatePassword(password) {
+    getClient().then(function (supabase) {
+      if (!supabase) {
+        showMessage("This page couldn't load the password reset tool. Check your connection and try again, or email support@getnolera.com.", "error");
+        return null;
+      }
+      if (recoveryReady) return supabase;
+      return establishSession(supabase).then(function (established) {
+        if (!established.ok) {
+          if (established.consumed) {
+            failLink("This reset link could not start a session. Request a new one from the Nolera app.");
+          } else {
+            handleLinkError(established.error);
+          }
+          return null;
+        }
+        recoveryReady = true;
+        forgetLink();
+        return supabase;
+      });
+    }).then(function (supabase) {
+      if (!supabase || finished) return null;
+      return supabase.auth.updateUser({ password: password });
+    }).then(function (updated) {
+      if (!updated || finished) return;
+      if (updated.error) {
+        if (isSessionMissing(updated.error)) {
+          failLink("Your reset link was verified, but the sign-in session is no longer available. Request a new one from the Nolera app.");
+          return;
+        }
+        var detail = isRetryable(updated.error)
+          ? "We couldn't reach Nolera to save your password. Check your connection and try again."
+          : errorText(updated.error, "We couldn't update your password. Try again.");
+        showMessage(retryText(detail), "error");
+        return;
+      }
+      return client.auth.signOut().catch(function () {
+        return null;
+      }).then(function () {
+        passwordInput.value = "";
+        confirmInput.value = "";
+        finished = true;
+        hideForm();
+        showMessage(SUCCESS_MESSAGE, "success");
+        document.body.dataset.state = "success";
+      });
+    }).catch(function (error) {
+      if (finished) return;
+      if (recoveryReady) {
+        showMessage(retryText("We couldn't reach Nolera to save your password. Check your connection and try again."), "error");
+        return;
+      }
+      if (isExpired(error)) {
+        failLink(EXPIRED_MESSAGE);
+        return;
+      }
+      showMessage("We couldn't reach Nolera. Check your connection and try again.", "error");
+    }).then(function () {
+      submitting = false;
+      if (!finished) {
+        submitButton.disabled = false;
+        submitButton.textContent = "Set new password";
+      }
+    });
+  }
+
+  showPassword.addEventListener("change", function () {
+    var type = showPassword.checked ? "text" : "password";
+    passwordInput.type = type;
+    confirmInput.type = type;
+  });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (finished || submitting) return;
+    var password = passwordInput.value;
+    var confirmation = confirmInput.value;
+    var problems = [];
+    if (password.length < 8) problems.push("Password must be at least 8 characters.");
+    if (password !== confirmation) problems.push("Passwords do not match.");
+    passwordInput.setAttribute("aria-invalid", password.length < 8 ? "true" : "false");
+    confirmInput.setAttribute("aria-invalid", password !== confirmation ? "true" : "false");
+    if (problems.length) {
+      showMessage(problems.join(" "), "error");
+      (password.length < 8 ? passwordInput : confirmInput).focus();
+      return;
+    }
+    clearMessage();
+    submitting = true;
+    submitButton.disabled = true;
+    submitButton.textContent = "Setting password…";
+    updatePassword(password);
+  });
+
+  if (tokenHash) {
+    if (queryType && queryType !== "recovery") {
+      hideForm();
+      showMessage("This link is not a password reset link. Open the link in your Nolera reset email, or request a new one in the app.", "error");
+      document.body.dataset.state = "expired";
+    } else {
+      mode = "otp";
+      showForm();
+      loadSdk();
+    }
+  } else if (errorDescription) {
+    hideForm();
+    showMessage(friendlyDescription(errorDescription, errorCode), errorCode === "otp_expired" || /expir|invalid|already (been )?used/i.test(errorDescription) ? "error" : "notice");
+    document.body.dataset.state = "link-error";
+  } else if (accessToken && refreshToken && fragmentType === "recovery") {
+    mode = "session";
+    showForm();
+    loadSdk();
+  } else {
+    hideForm();
+    showMessage(MISSING_MESSAGE, "notice");
+    document.body.dataset.state = "missing";
+  }
+})();
+</script>
+</body>
+</html>
