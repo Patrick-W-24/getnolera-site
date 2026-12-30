@@ -1,0 +1,23 @@
+name: Supabase keep-alive
+
+on:
+  schedule:
+    # Daily at 14:00 UTC
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      URL: https://trauhnvvghulywbjvczp.supabase.co
+      # Public publishable key, also shipped in the app
+      KEY: sb_publishable_56NZeN35mlMCAspKlwRqlQ_u7XF32-9
+    steps:
+      - name: Query the database
+        run: |
+          curl -fsS "$URL/rest/v1/responsibilities?select=id&limit=1" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" -o /dev/null -w "HTTP %{http_code}\n"
